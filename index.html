@@ -211,7 +211,7 @@ body.menu-open .topbar { visibility: hidden; }
 button.btn { font: inherit; font-weight: 700; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .pick-cue { animation: none; } }
 .pick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.pcard { position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 26px; height: 100%; min-height: 252px; padding: 26px; border-radius: 28px; background: #fff; color: var(--royal-ink); box-shadow: 0 24px 60px rgba(8,20,70,.28); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.pcard { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; gap: 20px; height: 100%; min-height: 220px; padding: 26px; border-radius: 28px; background: #fff; color: var(--royal-ink); box-shadow: 0 24px 60px rgba(8,20,70,.28); overflow: hidden; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
 .pcard::after { content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(106,149,255,.22), transparent 70%); transition: transform .5s var(--ease); }
 .pcard:hover { transform: translateY(-6px); box-shadow: 0 34px 70px rgba(8,20,70,.4); }
 .pcard:hover::after { transform: scale(1.5); }
@@ -234,7 +234,7 @@ button.btn { font: inherit; font-weight: 700; cursor: pointer; }
 @media (max-width: 900px) { .hero-top { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 760px) {
   .pick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .pcard { min-height: 0; justify-content: flex-start; align-items: center; text-align: center; gap: 14px; padding: 22px 12px 20px; border-radius: 24px; }
+  .pcard { min-height: 150px; justify-content: center; align-items: center; text-align: center; gap: 14px; padding: 22px 12px 20px; border-radius: 24px; }
   .pcard .orb { width: 64px; height: 64px; border-radius: 20px; }
   .pcard .orb .ic { width: 34px; height: 34px; }
   .pc-txt { width: 100%; }
@@ -307,9 +307,10 @@ button.btn { font: inherit; font-weight: 700; cursor: pointer; }
 .phero h1 { font-size: clamp(34px, 4.8vw, 66px); line-height: 1.02; letter-spacing: -.05em; font-weight: 700; max-width: 16em; text-wrap: balance; }
 .phero-lede { max-width: 580px; margin-top: 22px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.65; color: rgba(255,255,255,.84); }
 .phero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-.glass { border: 1px solid rgba(255,255,255,.3); border-radius: 26px; background: rgba(255,255,255,.12); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); padding: 24px; }
-.glass h2 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--sky); margin-bottom: 14px; }
-.glass li { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid rgba(255,255,255,.18); font-size: 14.5px; line-height: 1.5; }
+.glass { border: 1px solid rgba(255,255,255,.18); border-radius: 22px; background: rgba(10,24,84,.34); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); padding: 20px 22px; max-width: 400px; justify-self: end; }
+@media (max-width: 900px) { .glass { justify-self: stretch; max-width: none; } }
+.glass h2 { font-size: 15px; font-weight: 700; letter-spacing: -.01em; color: #fff; margin-bottom: 10px; }
+.glass li { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-size: 15px; font-weight: 500; line-height: 1.45; }
 .glass li:first-of-type { border-top: 0; padding-top: 0; }
 .glass li .ic { width: 20px; height: 20px; margin-top: 1px; color: var(--sky); }
 
@@ -385,6 +386,11 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
 .prose h2 { font-size: clamp(26px, 3vw, 38px); letter-spacing: -.04em; line-height: 1.1; margin-bottom: 22px; }
 .prose p { font-size: 18px; line-height: 1.75; max-width: 64ch; color: var(--fg); }
 .prose p + p { margin-top: 18px; }
+.prose .sub-h { font-size: 20px; letter-spacing: -.03em; margin: 36px 0 14px; }
+.covers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; max-width: 64ch; }
+.covers li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.55; }
+.covers .ic { flex: none; width: 22px; height: 22px; margin-top: 2px; padding: 3px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); }
+.prose .pv { margin-top: 36px; }
 .callout { margin-top: 32px; padding: 24px 26px; border-radius: 24px; background: var(--brand-soft); max-width: 64ch; }
 .callout h3 { font-size: 15px; letter-spacing: .02em; margin-bottom: 8px; color: var(--brand); }
 .callout p { font-size: 16.5px; line-height: 1.7; }
@@ -699,69 +705,100 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
   const gl = id => groups.find(g => g.id === id).label;
   const products = [
     { id: 'seguro-auto', group: 'voce', icon: 'auto', name: 'Seguro Auto', mod: 'Auto', quote: Q + 'cotacao-auto-moto-caminhao/',
-      tag: 'Proteção que acompanha você em cada trajeto.', headline: 'Seu carro protegido, sua rotina sem sustos.',
-      body: ['Ter um seguro auto vai muito além de cumprir uma formalidade: é garantir tranquilidade em cada trajeto. Com ele, você dirige sabendo que está protegido contra imprevistos.', 'Proteção para o seu carro, sem complicação.'],
-      points: ['Proteção contra imprevistos no dia a dia', 'Cotação com as maiores seguradoras do mercado', 'Assistência 24h conforme o plano contratado'] },
+      tag: 'Cobertura para o seu carro contra roubo, colisão e imprevistos, com assistência 24h.', headline: 'Seu carro protegido, sua rotina sem sustos.',
+      body: ['O seguro auto protege o seu veículo e o seu bolso contra prejuízos com roubo, furto, colisão, incêndio e outros imprevistos, conforme a cobertura contratada.', 'O valor varia com o perfil do condutor, o modelo do carro e a região. A ANC compara as maiores seguradoras para você escolher a combinação de preço e cobertura que faz sentido.'],
+      points: ['Roubo, furto, colisão e incêndio', 'Assistência 24h: guincho e socorro', 'Danos a terceiros', 'Cotação com várias seguradoras'],
+      covers: ['Roubo e furto', 'Colisão, capotamento e incêndio', 'Danos materiais e corporais a terceiros', 'Assistência 24h: guincho, chaveiro, pane seca e troca de pneus', 'Carro reserva e vidros, conforme o plano'],
+      note: 'Franquia, carro reserva e cobertura de vidros variam por seguradora e por plano. Confira a apólice antes de contratar.', who: 'Quem tem carro de passeio, de uso diário ou profissional, financiado ou quitado.' },
     { id: 'seguro-moto', group: 'voce', icon: 'moto', name: 'Seguro Moto', mod: 'Moto', quote: Q + 'cotacao-auto-moto-caminhao/',
-      tag: 'Proteção completa para você e sua liberdade.', headline: 'Proteção completa para você e sua liberdade.',
-      body: ['Pilotar uma moto é sinônimo de liberdade, praticidade e economia. Mas, para aproveitar cada trajeto com tranquilidade, contar com um bom seguro é essencial.', 'O seguro de moto oferece proteção sob medida para você e sua motocicleta, com coberturas completas e assistência 24 horas, na cidade ou na estrada.', 'Ideal para quem usa a moto todos os dias, no trabalho, no lazer ou no deslocamento. De motos populares a modelos de alta cilindrada, há plano para cada perfil.'],
-      points: ['Coberturas completas', 'Assistência 24 horas', 'Planos de motos populares a alta cilindrada'] },
+      tag: 'Proteção para a sua moto contra roubo, furto, colisão e danos a terceiros.', headline: 'Proteção completa para você e sua liberdade.',
+      body: ['O seguro de moto cobre a motocicleta contra roubo, furto, colisão e incêndio, e pode incluir danos a terceiros e assistência 24 horas, na cidade ou na estrada.', 'Há planos para motos populares e de alta cilindrada. O preço depende do modelo, do perfil do condutor e da região onde a moto circula.'],
+      points: ['Roubo, furto e colisão', 'Assistência 24 horas', 'Danos a terceiros', 'De populares a alta cilindrada'],
+      covers: ['Roubo e furto', 'Colisão e incêndio', 'Danos materiais e corporais a terceiros', 'Assistência 24h: guincho e socorro mecânico', 'Acessórios e equipamentos, quando incluídos no plano'],
+      note: 'Motos de uso profissional, como entregas e mototáxi, podem ter regras e preços diferentes. Informe o uso real na cotação.', who: 'Quem usa a moto no trabalho, no dia a dia ou no lazer.' },
     { id: 'seguro-residencial', group: 'voce', icon: 'casa', name: 'Seguro Residencial', mod: 'Residencial', quote: Q + 'cotacao-seguro-residencial/',
-      tag: 'Proteção completa para o seu patrimônio, sem pesar no bolso.', headline: 'Proteção completa para o seu lar.',
-      body: ['Seu refúgio merece proteção de verdade. Com o seguro residencial, você protege tudo o que construiu com dedicação e vive cada momento sem preocupação.', 'Imprevistos podem acontecer, mas com a cobertura certa você está preparado. Sua casa segura, sua vida mais tranquila.'],
-      points: ['Estrutura e bens internos contra incêndio, roubo e danos elétricos', 'Segurança para o lar, sem pesar no bolso', 'Suporte da ANC para acionar a assistência da seguradora'],
-      diff: 'Mais do que um seguro, entregamos um suporte dedicado. No momento da emergência, você não precisa procurar um técnico desconhecido: a ANC ajuda você a acionar os melhores profissionais através da assistência da sua seguradora.' },
+      tag: 'Proteção do imóvel e dos bens contra incêndio, roubo, danos elétricos e outros riscos.', headline: 'Proteção completa para o seu lar.',
+      body: ['O seguro residencial protege a estrutura da casa ou do apartamento e o que há dentro dela contra imprevistos como incêndio, roubo e danos elétricos.', 'O plano muda conforme o tipo de imóvel e o valor dos seus bens, e cabe no orçamento de quem quer segurança sem pagar por cobertura que não usa.'],
+      points: ['Incêndio, raio e explosão', 'Roubo e furto de bens', 'Danos elétricos', 'Assistência 24h para reparos'],
+      covers: ['Incêndio, raio e explosão', 'Roubo e furto qualificado de bens', 'Danos elétricos', 'Vendaval e outros eventos climáticos, conforme o plano', 'Responsabilidade civil familiar, quando contratada', 'Assistência 24h: chaveiro, encanador e eletricista'],
+      note: 'Informe o valor real dos bens e do imóvel na contratação. Valores abaixo do real podem reduzir a indenização em caso de sinistro.', who: 'Proprietários e inquilinos de casa ou apartamento.',
+      diff: 'Na emergência, você não precisa procurar um técnico desconhecido: a ANC ajuda a acionar os profissionais da assistência da sua seguradora.' },
     { id: 'seguro-de-vida', group: 'voce', icon: 'vida', name: 'Seguro de Vida', mod: 'Vida', quote: Q + 'cotacao-seguro-de-vida/',
-      tag: 'Amar é proteger o futuro. Planos personalizados para sua tranquilidade.', headline: 'Proteção simples para o que mais importa.',
-      body: ['O seguro de vida garante segurança financeira para você e sua família em momentos inesperados.', 'Com planos flexíveis, você escolhe a cobertura ideal de forma prática e acessível. Tranquilidade para você, proteção para a sua família.'],
-      points: ['Segurança financeira para a família', 'Planos flexíveis e personalizados', 'Cobertura escolhida de forma prática e acessível'] },
+      tag: 'Um jeito simples de cuidar de quem você ama, hoje e no futuro.', headline: 'Cuide de quem você ama.',
+      body: ['O seguro de vida é um gesto de cuidado: se algo inesperado acontecer, a sua família conta com um valor para seguir em frente com mais tranquilidade.', 'Você escolhe o quanto quer proteger e as coberturas extras, como invalidez e doenças graves. O valor depende da sua idade, da profissão e do capital escolhido.'],
+      points: ['Tranquilidade para a sua família', 'Você escolhe o valor da proteção', 'Planos simples e flexíveis'],
+      covers: ['Indenização à família em caso de morte', 'Invalidez permanente, conforme o plano', 'Doenças graves, conforme o plano', 'Assistência funeral'],
+      note: 'Alguns planos têm carência e perguntas sobre saúde. Um consultor ajuda você a escolher um valor que caiba na sua rotina.',
+      who: 'Para quem quer proteger a família, os filhos ou o futuro de quem depende de você.' },
     { id: 'seguro-empresarial', group: 'empresa', icon: 'empresa', name: 'Seguro Empresarial', mod: 'Patrimonial', quote: Q + 'cotacao-seguro-empresarial/',
-      tag: 'Proteja o futuro do seu negócio.', headline: 'Proteja o futuro do seu negócio.',
-      body: ['Sua empresa é resultado de esforço, dedicação e grandes conquistas, e merece estar protegida contra qualquer imprevisto.', 'O seguro empresarial se adapta ao seu segmento, porte e operação, com proteção sob medida para o negócio crescer com segurança. Invista em tranquilidade, segurança e continuidade.'],
-      points: ['Soluções personalizáveis', 'Adaptado a segmento, porte e operação', 'Seguro patrimonial, frota e vida em grupo no mesmo atendimento'] },
+      tag: 'Proteção do patrimônio e da operação da empresa contra incêndio, roubo, danos e interrupções.', headline: 'Proteja o futuro do seu negócio.',
+      body: ['O seguro empresarial protege o imóvel, o estoque, as máquinas e os equipamentos do seu negócio contra incêndio, roubo, danos elétricos e outros eventos.', 'O plano é montado conforme segmento, porte e operação, e pode incluir responsabilidade civil, lucros cessantes e assistências.'],
+      points: ['Incêndio, roubo e danos elétricos', 'Estoque, máquinas e equipamentos', 'Responsabilidade civil', 'Montado para o seu segmento'],
+      covers: ['Incêndio, raio e explosão', 'Roubo e furto de mercadorias e equipamentos', 'Danos elétricos', 'Vendaval e alagamento, conforme o plano', 'Responsabilidade civil', 'Lucros cessantes, quando contratado', 'Assistência 24h para a empresa'],
+      note: 'As coberturas dependem da atividade da empresa. Informe segmento, endereço e valor dos bens para receber uma cotação precisa.', who: 'Comércios, escritórios, indústrias e prestadores de serviço.' },
     { id: 'seguro-condominio', group: 'empresa', icon: 'condo', name: 'Seguro Condomínio', mod: 'Patrimonial', quote: Q + 'cotacao-seguro-condominio/',
-      tag: 'Proteja o seu condomínio com a segurança que todos merecem.', headline: 'Seu condomínio protegido sem complicação.',
-      body: ['Administrar um condomínio é cuidar de um patrimônio coletivo e garantir o bem-estar de todos os moradores. O seguro condomínio protege as áreas comuns e a estrutura do prédio, com mais tranquilidade para síndicos e condôminos.', 'Com planos flexíveis, ele se adapta às características do imóvel, residencial ou comercial, com proteção sob medida e bom custo-benefício.', 'Mais do que cumprir uma exigência legal, é uma forma inteligente de preservar o patrimônio coletivo, evitar gastos inesperados e manter a harmonia entre os moradores.'],
-      points: ['Áreas comuns e estrutura do prédio', 'Planos flexíveis para condomínio residencial ou comercial', 'Tranquilidade para síndicos e condôminos'] },
+      tag: 'Proteção das áreas comuns e da estrutura do prédio, residencial ou comercial.', headline: 'Seu condomínio protegido sem complicação.',
+      body: ['O seguro condomínio protege a edificação e as áreas comuns contra incêndio, raio e explosão. Outras coberturas, como danos elétricos, vendaval e responsabilidade civil, podem ser incluídas.', 'A lei exige o seguro contra incêndio da edificação (Código Civil, art. 1.346). Contratar o plano completo evita gastos inesperados para os condôminos.'],
+      points: ['Estrutura e áreas comuns', 'Incêndio, raio e explosão', 'Danos elétricos e responsabilidade civil', 'Residencial ou comercial'],
+      covers: ['Incêndio, raio e explosão', 'Danos elétricos', 'Vendaval, granizo e outros eventos, conforme o plano', 'Responsabilidade civil do condomínio', 'Áreas comuns e equipamentos, conforme o plano'],
+      note: 'O seguro cobre a edificação. Os bens dentro de cada unidade são de responsabilidade do morador e pedem um seguro residencial.', who: 'Síndicos, administradoras e condôminos de prédios residenciais ou comerciais.' },
     { id: 'seguro-frota', group: 'empresa', icon: 'frota', name: 'Seguro Frota', mod: 'Auto',
-      tag: 'Proteção completa para rodar tranquilo por todo o Brasil.', headline: 'Proteja sua frota e impulsione seu negócio.',
-      body: ['Sua empresa não pode parar, e sua frota também não. Com o seguro frota, você protege todos os seus veículos em um só lugar, com praticidade, economia e suporte quando mais precisa.', 'Evite prejuízos com acidentes, roubos ou imprevistos do dia a dia. Tenha cobertura sob medida, assistência rápida e gestão simplificada para manter a operação em movimento.'],
-      points: ['Todos os veículos em um só seguro', 'Assistência 24h e as melhores seguradoras do mercado', 'Gestão simplificada'] },
+      tag: 'Todos os veículos da empresa em uma só apólice, com assistência e gestão simplificada.', headline: 'Proteja sua frota e impulsione seu negócio.',
+      body: ['O seguro frota reúne os veículos da empresa em uma única apólice, com cobertura contra roubo, colisão, incêndio e danos a terceiros.', 'Isso simplifica a renovação e o controle dos vencimentos, e pode sair mais em conta que vários seguros individuais.'],
+      points: ['Todos os veículos em uma apólice', 'Roubo, colisão e danos a terceiros', 'Assistência 24h', 'Gestão simplificada'],
+      covers: ['Roubo e furto', 'Colisão e incêndio', 'Danos materiais e corporais a terceiros', 'Assistência 24h para toda a frota', 'Inclusão e exclusão de veículos durante a vigência'],
+      note: 'O número mínimo de veículos para contar como frota varia por seguradora. Informe quantidade, tipo e uso dos veículos.', who: 'Empresas com carros, utilitários, vans ou caminhões.' },
     { id: 'seguro-de-vida-em-grupo', group: 'empresa', icon: 'grupo', name: 'Seguro de Vida em Grupo', mod: 'Vida',
-      tag: 'Segurança para sua equipe, tranquilidade para o seu negócio.', headline: 'Valorize quem faz sua empresa acontecer.',
-      body: ['Cuidar da sua equipe vai muito além do salário. Com o seguro de vida em grupo, você oferece proteção aos colaboradores e tranquilidade às famílias, sem complicação e com bom custo-benefício.', 'Mostre que sua empresa se importa, aumente o engajamento e fortaleça sua marca como um lugar que cuida de pessoas de verdade.'],
-      points: ['Proteção para colaboradores e famílias', 'Bom custo-benefício', 'Mais engajamento e valorização da equipe'] },
+      tag: 'Proteção para colaboradores em uma única apólice, com bom custo-benefício.', headline: 'Valorize quem faz sua empresa acontecer.',
+      body: ['O seguro de vida em grupo protege os colaboradores com indenização à família em caso de morte e, conforme o plano, invalidez e outras coberturas.', 'Por reunir vários segurados em uma só apólice, costuma custar menos que planos individuais. Em algumas categorias profissionais, é exigido por convenção coletiva.'],
+      points: ['Morte e invalidez', 'Uma apólice para toda a equipe', 'Menor custo por pessoa', 'Atende convenções coletivas'],
+      covers: ['Morte natural e acidental', 'Invalidez permanente', 'Assistência funeral', 'Coberturas para cônjuge e filhos, conforme o plano'],
+      note: 'Há número mínimo de vidas e as regras variam por seguradora. Um consultor monta a proposta conforme a sua equipe.', who: 'Empresas, associações e entidades que querem proteger colaboradores ou associados.' },
     { id: 'seguro-viagem', group: 'outros', icon: 'viagem', name: 'Seguro Viagem', mod: 'Outros', quote: Q + 'cotacao-seguro-viagem/',
-      tag: 'Viaje protegido. Viaje com confiança.', headline: 'Viaje com tranquilidade do início ao fim.',
-      body: ['O seguro viagem é essencial para quem quer aproveitar cada momento sem preocupações.', 'Simples, acessível e indispensável, ele permite que você foque no que importa: viver novas experiências. Viaje protegido. Viaje com confiança.'],
-      points: ['Simples e acessível', 'Tranquilidade durante toda a viagem', 'Cotação online disponível'] },
+      tag: 'Despesas médicas, bagagem e cancelamento cobertos durante a viagem, no Brasil ou no exterior.', headline: 'Viaje com tranquilidade do início ao fim.',
+      body: ['O seguro viagem cobre despesas médicas e hospitalares, extravio de bagagem e outros imprevistos durante a viagem, no Brasil ou no exterior.', 'Alguns destinos exigem o seguro para a entrada, como os países do Tratado de Schengen, com cobertura mínima de 30 mil euros. Contrate antes do embarque.'],
+      points: ['Despesas médicas e hospitalares', 'Bagagem extraviada', 'Cancelamento, conforme o plano', 'Cotação online'],
+      covers: ['Despesas médicas, hospitalares e odontológicas de urgência', 'Repatriação médica e funerária', 'Extravio e atraso de bagagem', 'Cancelamento e interrupção de viagem, conforme o plano', 'Assistência 24h durante a viagem'],
+      note: 'Doenças pré-existentes e esportes radicais costumam ter regras próprias. Escolha a cobertura de acordo com o destino.', who: 'Quem viaja a lazer, a trabalho ou para estudar.' },
     { id: 'equipamentos-eletronicos', group: 'outros', icon: 'equip', name: 'Equipamentos Eletrônicos', mod: 'Patrimonial',
-      tag: 'Proteção para seus equipamentos, onde você estiver.', headline: 'Proteção para seus equipamentos, onde você estiver.',
-      body: ['O seguro de equipamentos eletrônicos garante cobertura contra danos, roubo e imprevistos que podem comprometer o uso dos seus dispositivos.', 'Com ele, você reduz prejuízos, mantém a rotina sem interrupções e ganha mais segurança no dia a dia. Prático, acessível e essencial para proteger o que você usa todos os dias.'],
-      points: ['Danos, roubo e imprevistos', 'Menos prejuízo e rotina sem interrupções', 'Prático e acessível'] },
+      tag: 'Notebook, celular, tablet e câmera cobertos contra roubo, furto e danos elétricos.', headline: 'Proteção para seus equipamentos, onde você estiver.',
+      body: ['O seguro de equipamentos eletrônicos protege aparelhos como notebook, celular, tablet, câmera e filmadora contra roubo, furto e danos causados por descarga elétrica.', 'A cobertura vale conforme o plano e pode incluir o uso fora de casa, no trabalho ou em viagens.'],
+      points: ['Roubo e furto', 'Danos por descarga elétrica', 'Notebook, celular, tablet e câmera', 'Uso dentro e fora de casa'],
+      covers: ['Roubo e furto qualificado', 'Danos por descarga elétrica', 'Impacto de veículo', 'Danos acidentais, como queda, apenas em planos que incluem'],
+      note: 'Em muitos planos, a queda acidental não é coberta. Confira essa cobertura antes de contratar.', who: 'Profissionais, estudantes e quem usa aparelhos de valor todos os dias.' },
     { id: 'seguro-fianca', group: 'outros', icon: 'fianca', name: 'Seguro Fiança', mod: 'Outros',
-      tag: 'Mais segurança e praticidade para alugar um imóvel.', headline: 'Mais segurança e praticidade para alugar um imóvel.',
-      body: ['O seguro fiança garante contratos de locação sem a necessidade de fiador ou caução. Ele assegura o pagamento do aluguel e dos encargos em caso de inadimplência, com mais tranquilidade para proprietários e facilidade para inquilinos.', 'Entre os principais benefícios estão a agilidade na aprovação, menos burocracia e proteção financeira durante todo o contrato. Simples, rápido e seguro.'],
-      points: ['Sem fiador e sem caução', 'Aprovação ágil, menos burocracia', 'Proteção financeira durante todo o contrato'] },
+      tag: 'Alugue sem fiador e sem caução: a seguradora garante aluguel e encargos.', headline: 'Mais segurança e praticidade para alugar um imóvel.',
+      body: ['O seguro fiança substitui o fiador e o depósito caução no contrato de locação. Se o inquilino deixar de pagar, a seguradora garante o aluguel e os encargos ao proprietário.', 'A aprovação depende da análise de crédito do inquilino e costuma ser ágil, com menos burocracia. O custo costuma ficar com o inquilino.'],
+      points: ['Sem fiador e sem caução', 'Aprovação ágil', 'Garante aluguel e encargos', 'Menos burocracia'],
+      covers: ['Aluguel em atraso', 'Encargos, como condomínio e IPTU, conforme o plano', 'Multas contratuais, conforme o plano', 'Danos ao imóvel, quando contratado'],
+      note: 'O seguro garante o pagamento ao proprietário, mas não perdoa a dívida: o inquilino continua responsável por ela perante a seguradora.', who: 'Inquilinos sem fiador, e proprietários e imobiliárias que querem segurança no recebimento.' },
     { id: 'responsabilidade-civil', group: 'outros', icon: 'escudo', name: 'Responsabilidade Civil', mod: 'Patrimonial',
-      tag: 'Proteção para imprevistos, segurança para o seu patrimônio.', headline: 'Proteção para imprevistos, segurança para o seu patrimônio.',
-      body: ['O seguro de responsabilidade civil protege você e sua empresa contra danos causados a terceiros, evitando prejuízos financeiros inesperados.', 'Simples, essencial e eficiente, é a solução ideal para quem quer atuar com mais confiança e responsabilidade. Previna riscos. Proteja seu futuro.'],
-      points: ['Danos causados a terceiros', 'Para você e para a sua empresa', 'Evita prejuízos financeiros inesperados'] },
+      tag: 'Cobre indenizações por danos a terceiros causados por você ou pela sua empresa.', headline: 'Proteção para imprevistos, segurança para o seu patrimônio.',
+      body: ['O seguro de responsabilidade civil paga indenizações, dentro dos limites da apólice, quando você ou a sua empresa causam danos materiais, corporais ou morais a terceiros.', 'Também pode cobrir custos de defesa em processos. Há modalidades para empresas, profissionais liberais e administradores (D&O), entre outras.'],
+      points: ['Danos a terceiros', 'Custos de defesa', 'Para empresas e profissionais', 'Valores dentro do limite da apólice'],
+      covers: ['Danos materiais a terceiros', 'Danos corporais a terceiros', 'Danos morais, conforme o plano', 'Custos de defesa jurídica', 'Modalidades por atividade: geral, profissional, produtos e D&O'],
+      note: 'Danos intencionais e riscos fora da atividade declarada não são cobertos. A modalidade certa depende da sua atividade.', who: 'Empresas, profissionais liberais, síndicos e administradores.' },
     { id: 'riscos-de-engenharia', group: 'outros', icon: 'obra', name: 'Riscos de Engenharia', mod: 'Patrimonial',
-      tag: 'Proteção completa para sua obra, do início ao fim.', headline: 'Proteção completa para sua obra, do início ao fim.',
-      body: ['O seguro de riscos de engenharia protege projetos e obras contra imprevistos que podem gerar atrasos e prejuízos.', 'Com cobertura para danos materiais, falhas de execução, eventos naturais e acidentes durante a obra, você mantém o investimento protegido em todas as etapas.', 'Entre os benefícios estão a redução de riscos financeiros, a continuidade do projeto e a tranquilidade para focar na execução. Simples, eficiente e essencial para obras de qualquer porte.'],
-      points: ['Danos materiais e falhas de execução', 'Eventos naturais e acidentes durante a obra', 'Obras de qualquer porte'] },
+      tag: 'Cobre obras e instalações contra danos materiais, acidentes e eventos naturais.', headline: 'Proteção completa para sua obra, do início ao fim.',
+      body: ['O seguro de riscos de engenharia protege obras civis, instalações e montagens contra danos materiais durante a execução, como acidentes, incêndio e eventos da natureza.', 'Pode incluir a responsabilidade civil do construtor e a cobertura de equipamentos e canteiro. Atende obras de qualquer porte.'],
+      points: ['Danos materiais à obra', 'Acidentes e eventos naturais', 'Responsabilidade civil do construtor', 'Obras de qualquer porte'],
+      covers: ['Danos materiais à obra durante a execução', 'Incêndio, raio e explosão', 'Vendaval, chuvas e outros eventos naturais', 'Responsabilidade civil do construtor', 'Equipamentos e canteiro de obras, conforme o plano'],
+      note: 'A cobertura de erros de projeto e de execução depende de cláusulas específicas. Informe o tipo, o valor e o prazo da obra.', who: 'Construtoras, incorporadoras, empreiteiras e donos de obra.' },
     { id: 'seguro-bike', group: 'outros', icon: 'bike', name: 'Seguro Bike', mod: 'Outros',
-      tag: 'Sua bicicleta, sua rotina, sem sustos.', headline: 'Pedale com mais segurança em qualquer situação.',
-      body: ['Seguro bike com coberturas flexíveis, adaptadas ao seu uso: no dia a dia, no lazer ou no esporte.', 'Protege diversos tipos de bicicleta, como mountain bike, speed, elétrica, urbana e dobrável, com opção de incluir acessórios como GPS e ciclocomputadores.'],
-      points: ['Coberturas flexíveis conforme o uso', 'Mountain bike, speed, elétrica, urbana e dobrável', 'Opção de incluir GPS e ciclocomputador'] },
+      tag: 'Roubo, furto e danos à bicicleta, com opção de incluir acessórios e GPS.', headline: 'Pedale com mais segurança em qualquer situação.',
+      body: ['O seguro bike protege bicicletas urbanas, mountain bikes, speed, elétricas e dobráveis contra roubo, furto e danos, conforme o uso: dia a dia, lazer ou esporte.', 'Dá para incluir acessórios e equipamentos, como GPS e ciclocomputador.'],
+      points: ['Roubo e furto', 'Danos à bicicleta', 'Acessórios, GPS e ciclocomputador', 'Planos conforme o uso'],
+      covers: ['Roubo e furto', 'Danos acidentais, conforme o plano', 'Acessórios e equipamentos, quando incluídos', 'Assistência, em alguns planos'],
+      note: 'Regras de guarda (como cadeado e local) e de uso em competições variam por plano. Informe o uso real na cotação.', who: 'Ciclistas urbanos, de lazer e de esporte.' },
     { id: 'seguro-pet', group: 'outros', icon: 'pet', name: 'Seguro Pet', mod: 'Outros',
-      tag: 'Proteção e cuidado para quem faz parte da família.', headline: 'Proteção e cuidado para quem faz parte da família.',
-      body: ['Ter um animal de estimação é assumir um compromisso de amor, cuidado e responsabilidade. Cães e gatos são parte da família, e o seguro pet é uma forma inteligente de garantir bem-estar, segurança e tranquilidade.', 'Investir em um seguro pet é demonstrar cuidado preventivo e amor contínuo. Quem está sempre ao seu lado merece proteção completa.'],
-      points: ['Para cães e gatos', 'Cuidado preventivo', 'Bem-estar e tranquilidade'] }
+      tag: 'Cobre despesas veterinárias de cães e gatos, conforme o plano escolhido.', headline: 'Proteção e cuidado para quem faz parte da família.',
+      body: ['O seguro pet ajuda a pagar despesas veterinárias de cães e gatos, como consultas, exames e procedimentos, conforme o plano contratado.', 'Alguns planos incluem também assistências ao tutor e cobertura de responsabilidade civil por danos que o animal cause a terceiros.'],
+      points: ['Cães e gatos', 'Despesas veterinárias', 'Assistências ao tutor e ao pet', 'Escolha do plano'],
+      covers: ['Consultas e exames, conforme o plano', 'Cirurgias e internações, conforme o plano', 'Vacinas e prevenção, em alguns planos', 'Responsabilidade civil por danos a terceiros, em alguns planos'],
+      note: 'Costuma haver carência e limite de idade, e doenças pré-existentes normalmente não são cobertas. Compare os planos antes de contratar.', who: 'Tutores de cães e gatos que querem planejar os gastos com a saúde do pet.' }
   ];
   const diffs = [
-    { icon: 'busca', t: 'Consultoria especializada', d: 'Não apenas vendemos seguros: analisamos seus riscos para garantir que você não pague por coberturas desnecessárias.' },
+    { icon: 'busca', t: 'Consultoria especializada', d: 'Analisamos seus riscos para garantir que você não pague por coberturas desnecessárias.' },
     { icon: 'escudo', t: 'Parcerias de peso', d: 'Trabalhamos em conjunto com as maiores e mais sólidas seguradoras do país, garantindo agilidade na liquidação de sinistros.' },
     { icon: 'grupo', t: 'Atendimento humano', d: 'Na ANC, cada cliente é único. Atendimento ágil, direto e totalmente voltado à solução das suas necessidades.' }
   ];
@@ -790,7 +827,7 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
       ${video ? '<video class="vid" data-vid data-start="7" muted loop playsinline preload="metadata" poster="media/poster.jpg" aria-hidden="true" tabindex="-1"><source src="media/city.mp4" type="video/mp4"></video>' : ''}
       <div class="wrap band-grid">
         <div class="band-copy">
-          <h2>Seguro não é só um contrato. É <em>tranquilidade.</em></h2>
+          <h2>Proteção que traz <em>tranquilidade</em> de verdade.</h2>
           <p>Oferecemos soluções completas para proteger você, sua família e seu patrimônio, com transparência, agilidade e atendimento personalizado.</p>
           ${video ? `<h3 class="pill-label">Para sua empresa</h3><div class="pills">${['seguro-empresarial', 'seguro-condominio', 'seguro-frota', 'seguro-de-vida-em-grupo'].map(id => `<a href="#${id}">${products.find(p => p.id === id).name}</a>`).join('')}</div>` : ''}
           <a class="btn btn-white" href="#quem-somos"><span>Conheça a ANC</span><b>↗</b></a>
@@ -892,15 +929,15 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
       <div class="pick">
         <h2 class="pick-title rise" style="--d:3"><span>Confira as opções de seguro para você</span><i class="pick-cue" aria-hidden="true">↓</i></h2>
         <ul class="pick-grid">
-          ${['seguro-auto','seguro-moto','seguro-residencial','seguro-de-vida','seguro-empresarial','seguro-condominio','seguro-frota','seguro-viagem','equipamentos-eletronicos','seguro-pet','seguro-fianca'].map((id, i) => { const p = products.find(x => x.id === id); return `<li class="rise" style="--d:${4 + Math.min(i, 6)}"><a class="pcard" href="#${p.id}"><span class="orb">${ic(p.icon)}</span><span class="pc-txt"><strong>${p.name}</strong><small>${p.tag}</small></span><span class="pc-go" aria-hidden="true">↗</span></a></li>`; }).join('')}
-          <li class="rise" style="--d:10"><a class="pcard pcard-all" href="#produtos"><span class="orb">${ic('busca')}</span><span class="pc-txt"><strong>Ver todos os ${products.length} seguros</strong><small>Pet, bike, engenharia, responsabilidade civil e mais.</small></span><span class="pc-go" aria-hidden="true">→</span></a></li>
+          ${['seguro-auto','seguro-moto','seguro-residencial','seguro-de-vida','seguro-empresarial','seguro-condominio','seguro-frota','seguro-viagem','equipamentos-eletronicos','seguro-pet','seguro-fianca'].map((id, i) => { const p = products.find(x => x.id === id); return `<li class="rise" style="--d:${4 + Math.min(i, 6)}"><a class="pcard" href="#${p.id}"><span class="orb">${ic(p.icon)}</span><span class="pc-txt"><strong>${p.name}</strong></span><span class="pc-go" aria-hidden="true">↗</span></a></li>`; }).join('')}
+          <li class="rise" style="--d:10"><a class="pcard pcard-all" href="#produtos"><span class="orb">${ic('busca')}</span><span class="pc-txt"><strong>Ver todos os ${products.length} seguros</strong></span><span class="pc-go" aria-hidden="true">→</span></a></li>
         </ul>
       </div>
       <div class="stats rise" style="--d:11">
         <div><strong>15</strong><span>modalidades de seguro para você e sua empresa</span></div>
         <div><strong>24h</strong><span>assistência em seguros auto, moto e frota</span></div>
         <div><strong>6</strong><span>cotações online disponíveis</span></div>
-        <div><strong>Humano</strong><span>atendimento ágil, direto e personalizado</span></div>
+        <div><strong>Ágil</strong><span>atendimento rápido e direto, sem burocracia</span></div>
       </div>
     </div>
   </section>
@@ -928,7 +965,7 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
   const viewAbout = () => pageHero(`
       <div class="crumbs"><a href="#inicio">Início</a><span>/</span>Quem somos</div>
       <h1>Segurança para você, cuidado com o seu <em>patrimônio.</em></h1>
-      <p class="phero-lede">Na nossa corretora, seguro não é só um contrato. É tranquilidade.</p>`, 'still-glass', ['quemsomos', '50% 50%']) + `
+      <p class="phero-lede">Na nossa corretora, cada seguro é pensado para trazer tranquilidade.</p>`, 'still-glass', ['quemsomos', '50% 50%']) + `
     <section class="sec"><div class="wrap prose-grid">
       <div class="prose">
         <h2>Soluções completas, com transparência e agilidade</h2>
@@ -994,10 +1031,17 @@ h2.title { font-size: clamp(30px, 4vw, 54px); line-height: 1.05; letter-spacing:
       </div>`, st, prodPhoto[p.id]) + `
     <section class="sec"><div class="wrap prose-grid">
       <div class="prose">
-        ${pv}
         <h2>Sobre ${p.name}</h2>
         ${p.body.map(t => `<p>${t}</p>`).join('')}
+        <h3 class="sub-h">O que costuma estar coberto</h3>
+        <ul class="covers">${p.covers.map(t => `<li>${ic('check')}<span>${t}</span></li>`).join('')}</ul>
+        <div class="callout"><h3>Importante</h3><p>${p.note}</p></div>
+        <h3 class="sub-h">Para quem é</h3>
+        <p>${p.who}</p>
         ${p.diff ? `<div class="callout"><h3>Diferencial ANC</h3><p>${p.diff}</p></div>` : ''}
+        ${pv}
+        <h3 class="sub-h">Por que contratar com a ANC</h3>
+        <ul class="covers"><li>${ic('check')}<span>Atendimento por WhatsApp, telefone ou e-mail</span></li><li>${ic('check')}<span>Cotação com as maiores seguradoras do mercado</span></li><li>${ic('check')}<span>Atuação em todo o Brasil</span></li><li>${ic('check')}<span>Apoio da ANC durante a vigência e no sinistro</span></li></ul>
       </div>
       <aside class="aside">
         <h2>Quer cotar?</h2>
